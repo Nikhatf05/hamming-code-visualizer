@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamming Code Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Hamming Code Lab</a>
+
+      <div class="nav-links">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="calculator.html">Calculator</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">Error Control Coding · Lab 7</p>
+        <h1 id="hero-title">Hamming (7,4) Code Visualizer</h1>
+
+        <p>
+          A Hamming (7,4) code adds three parity bits to a four-bit message.
+          These extra bits help the receiver locate and correct a single flipped bit.
+        </p>
+
+        <div class="actions">
+          <a class="button primary" href="calculator.html">Open Calculator</a>
+        </div>
+      </div>
+
+      <figure class="bit-preview">
+        <figcaption>Received word <code>0110111</code></figcaption>
+
+        <div class="bit-grid" aria-hidden="true">
+          <div><small>1</small><span class="bit parity">0</span></div>
+          <div><small>2</small><span class="bit parity">1</span></div>
+          <div><small>3</small><span class="bit data">1</span></div>
+          <div><small>4</small><span class="bit parity">0</span></div>
+          <div><small>5</small><span class="bit flipped">1</span></div>
+          <div><small>6</small><span class="bit data">1</span></div>
+          <div><small>7</small><span class="bit data">1</span></div>
+        </div>
+
+        <p class="preview-note">
+          Bit 5 flipped from <code>0</code> to <code>1</code>.
+        </p>
+      </figure>
+    </section>
+
+    <section aria-labelledby="topics-title">
+      <h2 id="topics-title">What you’ll explore</h2>
+
+      <div class="topic-grid">
+        <article class="card">
+          <h3>Generator matrix</h3>
+          <p>Use matrix G to encode four message bits into a seven-bit codeword.</p>
+        </article>
+
+        <article class="card">
+          <h3>Parity-check matrix</h3>
+          <p>Use matrix H to see which bit positions each parity check covers.</p>
+        </article>
+
+        <article class="card">
+          <h3>Syndrome calculation</h3>
+          <p>Combine the three parity-check results to locate a single flipped bit.</p>
+        </article>
+
+        <article class="card">
+          <h3>Error correction</h3>
+          <p>Flip the identified bit back and read the four original message bits.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator | Hamming Code Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="index.html">Hamming Code Lab</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="calculator.html" aria-current="page">Calculator</a>
+        <a href="tutorial.html">Video Tutorial</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Hamming (7,4) Calculator</h1>
+    <p class="muted">
+      Enter four message bits, choose a position to flip, and follow the calculation.
+      Positions 1, 2, and 4 hold even-parity bits.
+    </p>
+
+    <form id="calculator-form" class="card input-card">
+      <div class="form-grid">
+        <div>
+          <label for="message">Four-bit message</label>
+          <input id="message" name="message" type="text" value="1011"
+                 inputmode="numeric" autocomplete="off"
+                 required pattern="[01]{4}" aria-describedby="message-help">
+          <small id="message-help">Enter exactly four digits using 0 and 1.</small>
+        </div>
+
+        <div>
+          <label for="error-position">Bit to flip</label>
+          <select id="error-position" name="error-position">
+            <option value="0">No error</option>
+            <option value="1">Bit 1</option>
+            <option value="2">Bit 2</option>
+            <option value="3">Bit 3</option>
+            <option value="4">Bit 4</option>
+            <option value="5" selected>Bit 5</option>
+            <option value="6">Bit 6</option>
+            <option value="7">Bit 7</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="submit">Calculate</button>
+      </div>
+    </form>
+
+    <section class="card walkthrough" aria-labelledby="walkthrough-heading">
+      <div class="section-heading">
+        <h2 id="walkthrough-heading">Calculation walkthrough</h2>
+        <span id="step-count" class="step-count"></span>
+      </div>
+
+      <div id="step-content" aria-live="polite"></div>
+
+      <div class="controls">
+        <button id="back" type="button" class="secondary">Back</button>
+        <button id="play" type="button" class="primary">Play</button>
+        <button id="next" type="button" class="secondary">Next</button>
+        <div class="timeline">
+          <label for="timeline">Jump to step</label>
+          <input id="timeline" type="range" min="0" max="6" value="0">
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
